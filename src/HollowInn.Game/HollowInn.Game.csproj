@@ -1,0 +1,13 @@
+<Project Sdk="Godot.NET.Sdk/4.7.2">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <Nullable>enable</Nullable>
+    <RootNamespace>HollowInn.Game</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Game references Core, never the reverse. -->
+    <ProjectReference Include="..\HollowInn.Core\HollowInn.Core.csproj" />
+  </ItemGroup>
+</Project>

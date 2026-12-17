@@ -1,0 +1,24 @@
+# Godot editor cache and build output (regenerated on open)
+.godot/
+/android/
+*.translation
+
+# .NET build output
+bin/
+obj/
+TestResults/
+
+# IDEs
+.vs/
+.idea/
+*.user
+*.suo
+
+# Godot export output
+/build/
+*.pck
+export_credentials.cfg
+
+# OS
+Thumbs.db
+.DS_Store
