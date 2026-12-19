@@ -14,7 +14,7 @@ public sealed class RunService(GameState state)
     /// <summary>Raised when the Orderly catches the player, with the items they dropped.</summary>
     public event Action<IReadOnlyList<InventoryEntry>>? PlayerCaught;
 
-    /// <summary>Raised when the player gets back to the inn safely, with the items brought home.</summary>
+    /// <summary>Raised when the player gets back to the inn safely, with the supplies brought home.</summary>
     public event Action<IReadOnlyList<InventoryEntry>>? RunEnded;
 
     public void StartRun()
@@ -24,7 +24,7 @@ public sealed class RunService(GameState state)
         RunStarted?.Invoke();
     }
 
-    /// <summary>Puts an item in what the player carries. It is only safe once brought home.</summary>
+    /// <summary>Puts an item in what the player carries. It is lost if the player is caught.</summary>
     public void PickUp(Item item, int count = 1)
     {
         state.RequirePhase(GamePhase.Asylum, "pick up items");
@@ -48,13 +48,20 @@ public sealed class RunService(GameState state)
         PlayerCaught?.Invoke(dropped);
     }
 
-    /// <summary>The player left the asylum safely: everything carried goes into the pantry.</summary>
+    /// <summary>
+    /// The player left the asylum safely: supplies go into the pantry, key items stay with the player.
+    /// </summary>
     public void ReturnToInn()
     {
         state.RequirePhase(GamePhase.Asylum, "return to the inn");
-        var broughtBack = state.Inventory.Clear();
+
+        // ToList copies the matches first, because the loop removes them from the inventory.
+        var broughtBack = state.Inventory.Entries.Where(e => e.Item.Kind == ItemKind.Supply).ToList();
         foreach (var entry in broughtBack)
+        {
+            state.Inventory.TryRemove(entry.Item.Id, entry.Count);
             state.Pantry.Add(entry.Item, entry.Count);
+        }
 
         state.EnterPhase(GamePhase.Inn);
         RunEnded?.Invoke(broughtBack);

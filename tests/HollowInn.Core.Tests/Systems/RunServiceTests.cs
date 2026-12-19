@@ -85,7 +85,7 @@ public class RunServiceTests
     }
 
     [Fact]
-    public void Returning_safely_moves_carried_items_into_the_pantry()
+    public void Returning_safely_moves_supplies_into_the_pantry_and_keeps_key_items()
     {
         _state.Pantry.Add(WardA.PaleMushroom);
         _run.StartRun();
@@ -97,10 +97,32 @@ public class RunServiceTests
         _run.ReturnToInn();
 
         Assert.Equal(GamePhase.Inn, _state.Phase);
+        Assert.Equal([new InventoryEntry(WardA.OfficeKey, 1)], _state.Inventory.Entries);
+        Assert.Equal([new InventoryEntry(WardA.PaleMushroom, 3)], _state.Pantry.Entries);
+        Assert.Equal([new InventoryEntry(WardA.PaleMushroom, 2)], broughtBack);
+    }
+
+    [Fact]
+    public void A_key_item_brought_out_safely_is_still_carried_the_next_night()
+    {
+        _run.StartRun();
+        _run.PickUp(WardA.OfficeKey);
+        _run.ReturnToInn();
+
+        _run.StartRun();
+
+        Assert.True(_state.Inventory.Contains(WardA.OfficeKey.Id));
+    }
+
+    [Fact]
+    public void Getting_caught_also_loses_key_items()
+    {
+        _run.StartRun();
+        _run.PickUp(WardA.OfficeKey);
+
+        _run.Caught();
+
         Assert.Empty(_state.Inventory.Entries);
-        Assert.Equal(3, _state.Pantry.Count(WardA.PaleMushroom.Id));
-        Assert.Equal(1, _state.Pantry.Count(WardA.OfficeKey.Id));
-        Assert.Equal(2, broughtBack!.Count);
     }
 
     [Fact]

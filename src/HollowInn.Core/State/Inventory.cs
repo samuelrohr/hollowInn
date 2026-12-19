@@ -3,8 +3,8 @@ using HollowInn.Core.Domain;
 namespace HollowInn.Core.State;
 
 /// <summary>
-/// A bag of item stacks. Used twice in <see cref="GameState"/>: what the player carries
-/// during an asylum run, and the pantry at the inn.
+/// A bag of item stacks. Used twice in <see cref="GameState"/>: what the player carries,
+/// and the pantry at the inn.
 /// </summary>
 /// <remarks>
 /// <see cref="Changed"/> is how views find out about changes: a Godot label subscribes to it in
@@ -24,7 +24,7 @@ public sealed class Inventory
 
     public bool Contains(ItemId id, int count = 1) => Count(id) >= count;
 
-    public void Add(Item item, int count = 1)
+    internal void Add(Item item, int count = 1)
     {
         RequirePositive(count);
 
@@ -38,7 +38,7 @@ public sealed class Inventory
     }
 
     /// <summary>Removes <paramref name="count"/> items if there are enough; otherwise changes nothing.</summary>
-    public bool TryRemove(ItemId id, int count = 1)
+    internal bool TryRemove(ItemId id, int count = 1)
     {
         RequirePositive(count);
 
@@ -57,7 +57,7 @@ public sealed class Inventory
     }
 
     /// <summary>Empties the inventory and returns what was in it.</summary>
-    public IReadOnlyList<InventoryEntry> Clear()
+    internal IReadOnlyList<InventoryEntry> Clear()
     {
         var removed = _entries.ToList();
         _entries.Clear();

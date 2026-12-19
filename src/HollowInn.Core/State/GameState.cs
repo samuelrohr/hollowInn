@@ -20,7 +20,10 @@ public sealed class GameState
 
     public GamePhase Phase { get; private set; } = GamePhase.Inn;
 
-    /// <summary>What the player carries during an asylum run. Lost when caught.</summary>
+    /// <summary>
+    /// What the player carries. All of it is lost when caught. On a safe return, supplies move to
+    /// <see cref="Pantry"/> and key items stay here for the next night.
+    /// </summary>
     public Inventory Inventory { get; } = new();
 
     /// <summary>What is stored safely at the inn: ingredients brought home and cooked dishes.</summary>

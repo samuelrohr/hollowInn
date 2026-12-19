@@ -6,4 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <!-- Tests may call internal members; HollowInn.Game may not, so nodes must go through the services. -->
+    <InternalsVisibleTo Include="HollowInn.Core.Tests" />
+  </ItemGroup>
+
 </Project>

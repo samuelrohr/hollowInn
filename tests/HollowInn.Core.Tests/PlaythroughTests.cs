@@ -41,6 +41,7 @@ public class PlaythroughTests
         game.Run.FindClue(WardA.PatientFile);
         game.Run.ReturnToInn();
         Assert.Equal(2, game.State.Pantry.Count(WardA.PaleMushroom.Id));
+        Assert.True(game.State.Inventory.Contains(WardA.OfficeKey.Id)); // a key item stays with the player
 
         // Inn: cook the stew and serve Marta; her rumor becomes the third clue.
         Assert.Equal(CookResult.Cooked, game.Cooking.Cook(WardA.MushroomStewRecipe));
@@ -66,7 +67,7 @@ public class PlaythroughTests
             "phase: Asylum",
             "clue: Patient file",
             "phase: Inn",
-            "back home with 2 stacks",
+            "back home with 1 stacks",
             "cooked: Mushroom stew",
             "clue: Marta's rumor",
             "served: Marta",

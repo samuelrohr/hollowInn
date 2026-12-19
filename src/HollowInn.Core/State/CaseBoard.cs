@@ -24,7 +24,7 @@ public sealed class CaseBoard
     public bool HasLink(ClueLink link) => _confirmedLinks.Contains(link);
 
     /// <summary>Adds the clue if it is new. Returns false if it was already on the board.</summary>
-    public bool AddClue(Clue clue)
+    internal bool AddClue(Clue clue)
     {
         if (HasClue(clue.Id))
             return false;
@@ -35,5 +35,5 @@ public sealed class CaseBoard
     }
 
     /// <summary>Records a link that the rules have already judged correct.</summary>
-    public bool ConfirmLink(ClueLink link) => _confirmedLinks.Add(link);
+    internal bool ConfirmLink(ClueLink link) => _confirmedLinks.Add(link);
 }

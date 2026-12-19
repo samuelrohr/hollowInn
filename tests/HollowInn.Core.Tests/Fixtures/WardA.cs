@@ -11,7 +11,7 @@ public static class WardA
 {
     // Items
     public static readonly Item PaleMushroom = new(new ItemId("pale_mushroom"), "Pale mushroom");
-    public static readonly Item OfficeKey = new(new ItemId("office_key"), "Records office key");
+    public static readonly Item OfficeKey = new(new ItemId("office_key"), "Records office key", ItemKind.KeyItem);
     public static readonly Item MushroomStew = new(new ItemId("mushroom_stew"), "Mushroom stew");
 
     // Recipe: two pale mushrooms make one mushroom stew.
